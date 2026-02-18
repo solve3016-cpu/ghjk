@@ -8,6 +8,18 @@ app = Flask(__name__)
 # Enable CORS for all routes to allow browser requests
 CORS(app)
 
+@app.route('/', methods=['GET'])
+def index():
+    return jsonify({
+        'status': 'online',
+        'message': 'Middleman API is running!',
+        'endpoint': '/api/send'
+    }), 200
+
+@app.route('/health', methods=['GET'])
+def health():
+    return "OK", 200
+
 @app.route('/api/send', methods=['POST'])
 def send_message():
     data = request.get_json()
